@@ -1,0 +1,30 @@
+<?php
+    $item = $block->getItem();
+?>
+
+<?php if($block->isEnabled()): ?>
+
+<div class="item_comment" item-id="<?= $item->getId() ?>" >
+    <div>
+        <textarea name="comment" id="item-<?= $item->getId() ?>_comment" placeholder="Comentarios al servicio"><?= $block->escapeHTML($item->getComment()) ?></textarea>
+    </div>
+    <div class="controls">
+        <a class="action save primary"> Guardar </a>
+        <div class="messages">
+            <div class="message loading">
+                <img src="<?= $block->escapeUrl($block->getViewFileUrl('images/loader-1.gif')) ?>" alt=""/>
+                <span></span>
+            </div>
+            <div class="message success">
+                <div></div>
+            </div>
+            <div class="message error">
+                <div></div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<?php endif; ?>
+

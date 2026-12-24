@@ -1,0 +1,18 @@
+<?php
+/**
+ * Copyright ©  All rights reserved.
+ * See COPYING.txt for license details.
+ */
+declare(strict_types=1);
+
+namespace Lenys\CartItemComment\Block;
+
+class Comment extends \Magento\Framework\View\Element\Template
+{
+    public function isEnabled()
+    {
+        return true;
+
+    }
+
+}
