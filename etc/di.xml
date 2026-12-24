@@ -1,4 +1,7 @@
 <?xml version="1.0" ?>
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
 	<preference for="Lenys\CartItemComment\Api\SetItemCommentManagementInterface" type="Lenys\CartItemComment\Model\SetItemCommentManagement"/>
+	<type name="Magento\Quote\Model\Quote\Item\ToOrderItem">
+		<plugin name="lenys_cartitemcomment_copy_comment" type="Lenys\CartItemComment\Plugin\CopyCommentToOrderItem"/>
+	</type>
 </config>
