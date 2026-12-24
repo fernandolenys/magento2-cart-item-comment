@@ -1,0 +1,41 @@
+<?php
+/**
+ * Copyright ©  All rights reserved.
+ * See COPYING.txt for license details.
+ */
+declare(strict_types=1);
+
+namespace Lenys\CartItemComment\Model;
+
+class SetItemCommentManagement implements \Lenys\CartItemComment\Api\SetItemCommentManagementInterface
+{
+
+    protected $checkoutSession;
+    public function __construct(
+        \Magento\Checkout\Model\Session $session){
+        $this->checkoutSession = $session;
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function postSetItemComment($item_id,$comment)
+    {
+        try{
+            $quote = $this->checkoutSession->getQuote();
+
+            foreach($quote->getAllItems() as $item){
+                if($item->getId() == $item_id){
+                    $item->setData("comment",$comment);
+                    $item->save();
+                    break;
+                }
+            }
+            return ["success"=>true,"comment"=>$comment];
+        }catch(\Exception $e){
+            return ["success"=>false,"message"=>_("An error occurred, unable to save the comment")];
+        }
+
+    }
+}
+
