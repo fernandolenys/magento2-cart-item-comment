@@ -1,7 +1,7 @@
 <?php
 $item = $block->getLayout()->getBlock("order_item_extra_info")->getItem();
 
-if($item->getComment()):?>
+if($block->isEnabled($item->getStoreId()) && $item->getComment()):?>
 <tr>
     <td>
         <?= $block->escapeHtml($item->getComment()) ?>

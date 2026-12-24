@@ -11,9 +11,12 @@ class SetItemCommentManagement implements \Lenys\CartItemComment\Api\SetItemComm
 {
 
     protected $checkoutSession;
+    protected $helper;
     public function __construct(
-        \Magento\Checkout\Model\Session $session){
+        \Magento\Checkout\Model\Session $session,
+        \Lenys\CartItemComment\Helper\Data $helper){
         $this->checkoutSession = $session;
+        $this->helper = $helper;
     }
 
     /**
@@ -21,6 +24,10 @@ class SetItemCommentManagement implements \Lenys\CartItemComment\Api\SetItemComm
      */
     public function postSetItemComment($item_id,$comment)
     {
+        if(!$this->helper->isModuleEnabled()){
+            throw new \Magento\Framework\Exception\LocalizedException(__("Cart item comments are disabled."));
+        }
+
         try{
             $quote = $this->checkoutSession->getQuote();
 

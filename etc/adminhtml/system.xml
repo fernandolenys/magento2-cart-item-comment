@@ -1,0 +1,21 @@
+<?xml version="1.0" ?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+	<system>
+		<tab id="lenys" translate="label" sortOrder="999">
+			<label>Lenys</label>
+		</tab>
+		<section id="lenys_cartitemcomment" sortOrder="20" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
+			<label>Cart Item Comment</label>
+			<tab>lenys</tab>
+			<resource>Lenys_CartItemComment::config_lenys_cartitemcomment</resource>
+			<group id="general" sortOrder="10" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
+				<label>General</label>
+				<field id="enabled" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" translate="label comment">
+					<label>Enable</label>
+					<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+					<comment>When disabled, comments are hidden in the cart and on the admin order view, and can no longer be saved. Existing comments are kept.</comment>
+				</field>
+			</group>
+		</section>
+	</system>
+</config>

@@ -37,7 +37,7 @@ This module allows you to add comments to cart items
 
 ## Configuration
 
- - item_comment_categories (cart/cart_item_comment/item_comment_categories)
+ - Enable (lenys_cartitemcomment/general/enabled) - Stores > Configuration > Lenys > Cart Item Comment
 
 
 ## Specifications

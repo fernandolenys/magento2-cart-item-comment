@@ -11,7 +11,7 @@
             <block class="Lenys\CartItemComment\Block\Comment" name="order.item.comment" template="Lenys_CartItemComment::cart/comment.phtml"/>
         </referenceBlock>
         <referenceContainer name="content">
-            <block name="active_script_order_comment" class="Magento\Framework\View\Element\Template" template="Lenys_CartItemComment::cart/script.phtml" after="-" />
+            <block name="active_script_order_comment" class="Magento\Framework\View\Element\Template" template="Lenys_CartItemComment::cart/script.phtml" after="-" ifconfig="lenys_cartitemcomment/general/enabled"/>
         </referenceContainer>
     </body>
 </page>
