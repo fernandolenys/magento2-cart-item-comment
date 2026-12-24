@@ -1,0 +1,11 @@
+<?php
+$item = $block->getLayout()->getBlock("order_item_extra_info")->getItem();
+
+if($item->getComment()):?>
+<tr>
+    <td>
+        <?= $block->escapeHtml($item->getComment()) ?>
+    </td>
+</tr>
+
+<?php endif; ?>
