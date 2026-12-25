@@ -35,12 +35,12 @@ class SetItemCommentManagement implements \Lenys\CartItemComment\Api\SetItemComm
                 if($item->getId() == $item_id){
                     $item->setData("comment",$comment);
                     $item->save();
-                    break;
+                    return ["success"=>true,"comment"=>$comment];
                 }
             }
-            return ["success"=>true,"comment"=>$comment];
+            return ["success"=>false,"message"=>(string)__("The item was not found in the cart.")];
         }catch(\Exception $e){
-            return ["success"=>false,"message"=>_("An error occurred, unable to save the comment")];
+            return ["success"=>false,"message"=>(string)__("An error occurred, unable to save the comment")];
         }
 
     }

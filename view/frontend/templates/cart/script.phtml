@@ -2,47 +2,71 @@
 
     require(["jquery"],function($){
 
+        const MESSAGE_DURATION = 5000;
+
+        // Shows only the message of the given type; without a type, hides them all.
+        function showMessage($comment, type, text){
+            clearTimeout($comment.data("messageTimer"));
+            $comment.find(".message").removeClass("is-active");
+
+            if(!type){
+                return;
+            }
+
+            const $message = $comment.find(".message." + type);
+            $message.find("span, div").text(text);
+            $message.addClass("is-active");
+
+            // Loading stays visible until the request finishes.
+            if(type !== "loading"){
+                $comment.data("messageTimer", setTimeout(() => showMessage($comment), MESSAGE_DURATION));
+            }
+        }
+
+        // The REST layer drops the array keys: [success, comment|message].
+        function isSuccessful(response){
+            return Boolean(response && (Array.isArray(response) ? response[0] : response.success));
+        }
+
         $("#shopping-cart-table").on("click",".item_comment .action.save",(e)=>{
             e.preventDefault();
 
-            var item_id = $(e.target).closest(".item_comment").attr("item-id");
-            var comment = $(e.target).closest(".item_comment").find("textarea").val();
+            const $button = $(e.currentTarget);
+            const $comment = $button.closest(".item_comment");
+
+            if($button.hasClass("is-saving")){
+                return;
+            }
 
             const form = new FormData();
-            form.append("item_id", item_id);
-            form.append("comment", comment);
+            form.append("item_id", $comment.attr("item-id"));
+            form.append("comment", $comment.find("textarea").val());
 
             const settings = {
-            "async": true,
-            "crossDomain": true,
-            "url": window.BASE_URL + "/rest/V1/lenys-cartitemcomment/setitemcomment",
-            "method": "POST",
-            "headers": {},
-            "processData": false,
-            "contentType": false,
-            "mimeType": "multipart/form-data",
-            "data": form
+                "async": true,
+                "crossDomain": true,
+                "url": window.BASE_URL + "/rest/V1/lenys-cartitemcomment/setitemcomment",
+                "method": "POST",
+                "headers": {},
+                "processData": false,
+                "contentType": false,
+                "dataType": "json",
+                "data": form
             };
 
-            $(e.target).closest(".item_comment").find(".message").hide('');
-            $(e.target).closest(".item_comment").find(".message div").text('');
+            $button.addClass("is-saving");
+            showMessage($comment, "loading", "Guardando");
 
-            $(e.target).closest(".item_comment").find(".message.loading").fadeIn().find("span").html("Guardando");
-            $(e.target).fadeOut();
             $.ajax(settings).done(function (response) {
-                $(e.target).fadeIn();
-                $(e.target).closest(".item_comment").find(".message.loading").fadeOut();
-                $(e.target).closest(".item_comment").find(".message.success").fadeIn();
-                $(e.target).closest(".item_comment").find(".message.success > div").text("Guardado con exito");
-
+                if(isSuccessful(response)){
+                    showMessage($comment, "success", "Guardado con exito");
+                }else{
+                    showMessage($comment, "error", "Error al guardar");
+                }
             }).fail(function(){
-                $(e.target).closest(".item_comment").find(".message.error").fadeIn();
-                $(e.target).closest(".item_comment").find(".message.error > div").text("Error al guardar");
+                showMessage($comment, "error", "Error al guardar");
             }).always(function(){
-                setTimeout(() => {
-                    $(e.target).closest(".item_comment").find(".message").fadeOut();
-                }, 5000);
-
+                $button.removeClass("is-saving");
             });
 
         });

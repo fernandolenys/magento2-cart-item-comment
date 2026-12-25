@@ -1,0 +1,43 @@
+/* Status messages stay hidden until script.phtml marks one as active. */
+.item_comment .messages .message {
+    display: none;
+    margin: 10px 0 0;
+}
+
+.item_comment .messages .message.is-active {
+    display: block;
+    animation: item-comment-fade-in .25s ease-out;
+}
+
+.item_comment .messages .message.loading {
+    padding: 10px 15px;
+    background: #f4f4f4;
+    color: #555;
+}
+
+.item_comment .messages .message.loading.is-active {
+    display: flex;
+    align-items: center;
+}
+
+.item_comment .messages .message.loading img {
+    width: 18px;
+    height: 18px;
+    margin-right: 10px;
+}
+
+.item_comment .action.save.is-saving {
+    opacity: .5;
+    pointer-events: none;
+}
+
+@keyframes item-comment-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .item_comment .messages .message.is-active {
+        animation: none;
+    }
+}

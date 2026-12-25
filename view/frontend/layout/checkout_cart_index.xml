@@ -6,6 +6,9 @@
  */
 -->
 <page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="Lenys_CartItemComment::css/cart-item-comment.css"/>
+    </head>
     <body>
         <referenceBlock name="additional.product.info">
             <block class="Lenys\CartItemComment\Block\Comment" name="order.item.comment" template="Lenys_CartItemComment::cart/comment.phtml"/>
