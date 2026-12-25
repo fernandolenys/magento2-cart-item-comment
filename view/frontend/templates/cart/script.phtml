@@ -55,16 +55,16 @@
             };
 
             $button.addClass("is-saving");
-            showMessage($comment, "loading", "Guardando");
+            showMessage($comment, "loading", "<?= $block->escapeJs(__('Saving')) ?>");
 
             $.ajax(settings).done(function (response) {
                 if(isSuccessful(response)){
-                    showMessage($comment, "success", "Guardado con exito");
+                    showMessage($comment, "success", "<?= $block->escapeJs(__('Saved successfully')) ?>");
                 }else{
-                    showMessage($comment, "error", "Error al guardar");
+                    showMessage($comment, "error", "<?= $block->escapeJs(__('Error while saving')) ?>");
                 }
             }).fail(function(){
-                showMessage($comment, "error", "Error al guardar");
+                showMessage($comment, "error", "<?= $block->escapeJs(__('Error while saving')) ?>");
             }).always(function(){
                 $button.removeClass("is-saving");
             });

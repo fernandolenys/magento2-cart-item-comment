@@ -6,10 +6,10 @@
 
 <div class="item_comment" item-id="<?= $item->getId() ?>" >
     <div>
-        <textarea name="comment" id="item-<?= $item->getId() ?>_comment" placeholder="Comentarios al servicio"><?= $block->escapeHTML($item->getComment()) ?></textarea>
+        <textarea name="comment" id="item-<?= $item->getId() ?>_comment"><?= $block->escapeHTML($item->getComment()) ?></textarea>
     </div>
     <div class="controls">
-        <a class="action save primary"> Guardar </a>
+        <a class="action save primary"> <?= $block->escapeHtml(__('Save')) ?> </a>
         <div class="messages" aria-live="polite">
             <div class="message loading">
                 <img src="<?= $block->escapeUrl($block->getViewFileUrl('images/loader-1.gif')) ?>" alt=""/>
